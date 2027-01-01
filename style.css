@@ -13,7 +13,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 #top{display:flex;align-items:center;gap:8px;flex:none;min-height:52px;padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:var(--deep);color:#fff}
-#brand{font:700 21px var(--h);text-decoration:none}.grow{flex:1}
+#brand{font:700 21px var(--h);text-decoration:none;display:inline-flex;align-items:center;gap:10px}#brand::before{content:"";width:34px;height:34px;border-radius:8px;background:url(logo.png) center/cover}.grow{flex:1}
 #who{background:#ffffff1f;border:0;border-radius:8px;height:36px;padding:0 8px;font-size:16px;max-width:170px}#who option{color:#05282d;background:#fff}
 claude-share{--claude-color:#fff;color:#fff}
 #banner{flex:none;background:var(--coral);color:var(--oncoral);padding:8px 16px;font-weight:600;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px}
@@ -63,7 +63,7 @@ input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);bo
 .film{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}.film button{border:0;padding:0;aspect-ratio:1;border-radius:8px;background:var(--panel) center/cover;position:relative}.film i{position:absolute;left:6px;bottom:6px;background:#021216cc;color:#fff;border-radius:6px;padding:1px 7px;font:600 13px Figtree,sans-serif}
 .seen{display:grid;gap:0}.seen>div{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-block:9px}.seen em{display:block;font-size:14px;color:var(--soft)}
 .x{border:0;background:none;min-width:44px;min-height:44px;color:var(--soft);font-size:22px}
-.slugs{display:inline-flex;gap:3px}.slugs button{border:0;background:none;padding:4px;min-width:44px;min-height:44px}.slug{width:36px;height:27px;display:block}.slug.off{opacity:.25;filter:grayscale(1)}.slugs.sm .slug{width:29px;height:22px}
+.slugs{display:inline-flex;gap:3px}.slugs button{border:0;background:none;padding:4px;min-width:44px;min-height:44px}.slug{width:39px;height:30px;display:block}.slug.line{background:currentColor;-webkit-mask:url(rate-off.png) center/contain no-repeat;mask:url(rate-off.png) center/contain no-repeat}.slug.off{opacity:.25;filter:grayscale(1)}.slugs.sm .slug{width:33px;height:25px}
 .two{display:grid;gap:22px}@media(min-width:820px){.two{grid-template-columns:3fr 2fr}}
 
 .slug.pic{object-fit:contain}.mini{flex:none;width:58px;height:58px;border:0;border-radius:10px;background:var(--panel) center/cover}

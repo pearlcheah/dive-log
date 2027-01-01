@@ -175,7 +175,7 @@ The key is saved with your log in your own Drive, not in the public files on Git
 
 Press **Look** in the app to change the title, colours, rating icon, map pin and header picture. This is saved with your log and appears on your other devices.
 
-The Home Screen icon is different: replace the three files in `icons`, keeping their names and sizes, then remove the icon from your phone and add it again. Back up first.
+The Home Screen icon is different: replace the four files in `icons`, keeping their names and sizes, then remove the icon from your phone and add it again. Back up first.
 
 ## Updating the app later
 
