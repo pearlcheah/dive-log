@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dive log</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.googleapis.com https://api.inaturalist.org; img-src 'self' data: blob: https://ibasemaps-api.arcgis.com https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#063f49"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dive log">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<header id="top"><a href="#map" id="brand">Dive log</a><span class="grow"></span><select id="who" aria-label="Whose dives" hidden></select><button id="sync" class="hb" type="button" data-do="sync" hidden></button><a class="hb" href="#more">Look</a></header>
+<div id="banner" hidden></div>
+<main id="main"><p class="wait">Opening your log…</p></main>
+<nav id="nav" aria-label="Sections">
+<a href="#map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.500v-13L15 6.5 9 4zM9 4v13M15 6.500v13"/></svg>Map</a>
+<a href="#dives"><svg viewBox="0 0 24 24"><path d="M3 7h3.500c2 10 4 11 6 11s3.5-6 5-9.500c.8-1.5 1.5-1.5 3.5-1.5"/></svg>Dives</a>
+<a href="#log" class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Log</a>
+<a href="#species"><svg viewBox="0 0 24 24"><path d="M3 12c4-6 10-6 14-1l4-3v8l-4-3c-4 5-10 5-14-1zM8 11.500v.1"/></svg>Species</a>
+<a href="#stats"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Stats</a>
+</nav>
+<div id="sheet" hidden role="dialog" aria-modal="true" tabindex="-1"></div><div id="toast" role="status"></div>
+<script src="config.js"></script><script src="store.js"></script><script src="fit.js"></script><script src="csv.js"></script><script src="map.js"></script><script src="route3d.js"></script><script src="media.js"></script><script src="places.js"></script><script src="inat.js"></script><script src="card.js"></script><script src="app.js"></script>
+</body></html>
