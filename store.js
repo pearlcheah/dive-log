@@ -110,5 +110,7 @@ function state(){const n=[...R.values()].filter(r=>r.d).length+pending().length,
 window.Store={blob:fetchBlob,share,unshare,link:g=>home()+'#view-'+g,url,sync,state,on:f=>fns.add(f)};
 window.claude={use:async n=>{await ready;return{db,assets,downloads:{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}}}[n]||null}};
 ready.then(()=>{tell();back?sync():soon()});
-if('serviceWorker'in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&window.isSecureContext){const sw=navigator.serviceWorker;let had=!!sw.controller;      // say so when a newer version has been fetched, and let the diver choose when to reload
+  sw.addEventListener('controllerchange',()=>{if(had)dispatchEvent(new Event('newversion'));had=true});
+  sw.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)r.update().catch(()=>{})})).catch(()=>{})}
 }
