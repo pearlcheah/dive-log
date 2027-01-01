@@ -32,7 +32,14 @@ You can still keep a copy of the files in a private GitHub repository. Either wa
 1. Go to console.cloud.google.com and sign in with the Google account whose Drive you want to use. Create a project called `Dive log`.
 2. Search for **Google Drive API** and press **Enable**.
 3. Search for **Google Auth Platform** and press **Get started**. Enter an app name and your email, and choose **External** as the audience.
-4. Under **Audience**, press **Publish app**. If you leave it in testing, only people you list can sign in.
+4. Under **Branding**, fill in these, then **Save**. Use your own address from step 1:
+   - **Authorized domains:** `YOURNAME.github.io`
+   - **Application home page:** `https://YOURNAME.github.io/dive-log/`
+   - **Privacy policy link:** `https://YOURNAME.github.io/dive-log/privacy.html`
+   - **Terms of service link:** `https://YOURNAME.github.io/dive-log/terms.html`
+   - Leave the logo empty. Adding one can start a Google review.
+
+   Then under **Audience**, press **Publish app**. It stays grey until Branding is complete. If you leave the app in testing, only people you list can sign in. If this is your own copy, put your name and contact in `privacy.html` and `terms.html` first.
 5. Under **Clients**, press **Create client** and choose **Web application**. Under **Authorized redirect URIs**, add your address from step 1, **including the final slash**. Press **Create**.
 6. Copy the **Client ID**. It ends in `.apps.googleusercontent.com`. Ignore the client secret: the app doesn't use it, and it should never go on GitHub.
 
