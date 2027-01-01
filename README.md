@@ -118,7 +118,8 @@ For dives with no computer file, such as older ones in the PADI app.
 | Current | None, Mild, Moderate or Strong |
 | Species | Separate with semicolons: `Green turtle; Leaf sheep` |
 
-- **Dives in both places** are joined when they are on the same day with nearly the same depth and length. You keep the computer's route and depths, plus your typed buddy, notes and species. This works in either order.
+- **Dives in both places** are joined when they are on the same day with nearly the same depth and length. You keep the computer's route and depths, plus your typed buddy, notes and species. This works in either order. They join if the day matches, the depth is within 1.6 m and the time is within 12 minutes. If only the day matches, the review page asks whether it is the same dive.
+- **Dive center:** add it for a whole batch on the review page, or in a CSV column called Dive center. **Stats** lists the centers you have used. Tap one to see its dives.
 - **Files from other apps** usually work. Feet, psi and Fahrenheit are converted, and columns the app doesn't know are kept in the notes.
 - **Map pins:** dives with no GPS are pinned at the middle of their location. For a location the app doesn't know, open one of its dives, press **Edit dive** and tap the map. Every other dive there then uses that pin.
 - **Without a time**, a photo is matched only if that was your only dive that day, and it gets no depth.

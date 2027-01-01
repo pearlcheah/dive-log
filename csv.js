@@ -11,6 +11,7 @@ const MAP=[['no',/^(divenumber|diveno|dive|number|no|nr|id|log|logno|lognumber)$
 ['mins',/duration|bottomtime|divetime|totaltime|^time(min|mins|minutes)$|^(min|mins|minutes)$|runtime/],['temp',/water.*temp|temp.*water|(min|bottom|low).*temp|^temp/],
 ['date',/date|^day$|^when$/],['time',/^(time|timein|starttime|entrytime|intime|divestart|start)$/],
 ['lat',/^lat/],['lon',/^(lon|lng)/],['gps',/^(gps|coordinates?|position)$/],
+['center',/cent(er|re)$|^(dive)?(shop|operator|school|resort)(name)?$|cent(er|re)name/],
 ['area',/^(location|divelocation|region|area|destination|place|island|locationname)$/],['site',/site|^(title|divetitle|divename|name|spot)$/],['country',/country/],
 ['vis',/^vis/],['cur',/^current/],['o2',/^(o2|oxygen|nitrox|ean|eanx|gas|gasmix|gasmixture|mix)/],['buddy',/budd(y|ies)|partner/],['rating',/rating|feeling|stars/],['species',/species|marinelife|wildlife|sightings|^seen$|animals/],['notes',/note|comment|remark|description/]];
 const num=s=>{const m=String(s??'').replace(/(\d),(\d{1,2})(?!\d)/,'$1.$2').replace(/(\d),(?=\d{3})/g,'$1').match(/-?\d+(\.\d+)?/);return m?+m[0]:null};
@@ -53,11 +54,11 @@ window.readCsv=(text,o={})=>{
     const c=g(r,'cur').toLowerCase();if(c)x.cur=/no|calm|^0/.test(c)?'None':/strong|ripping|heavy/.test(c)?'Strong':/mod|med|some/.test(c)?'Moderate':/mild|light|slight|weak|low/.test(c)?'Mild':'';
     let la=num(g(r,'lat')),lo=num(g(r,'lon'));const gp=g(r,'gps').match(/(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/);if(gp){la=+gp[1];lo=+gp[2]}if(la!=null&&lo!=null&&(la||lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){x.lat=la;x.lon=lo}
     const ra=num(g(r,'rating'));if(ra>0&&ra<=5)x.rating=Math.round(ra);
-    for(const p of['site','area','country','buddy'])x[p]=g(r,p).slice(0,120);
+    for(const p of['site','area','country','center','buddy'])x[p]=g(r,p).slice(0,120);
     x.species=g(r,'species').split(/[;|\n]/).map(s=>s.trim().slice(0,120)).filter(Boolean);
     x.notes=[g(r,'notes'),...cols.filter(c=>!c.n&&c.h&&r[c.i]).map(c=>c.h+': '+r[c.i])].filter(Boolean).join('\n').slice(0,8000);      // anything unrecognised is kept as a note
     for(const q in x)if(x[q]===null||x[q]===''||Number.isNaN(x[q]))delete x[q];
     rows.push(x)});
   return{rows,bad,dmy,dmyAsk,ft,ftAsk:!said&&ds.length>0}};
-window.CSV_HEAD=['Date','Time in','Dive site','Location','Country','Max depth (m)','Dive time (min)','Water temp (C)','Visibility (1-4)','Current','Oxygen (%)','Start (bar)','End (bar)','Buddy','Rating (1-5)','Species','Notes'];
+window.CSV_HEAD=['Date','Time in','Dive site','Location','Country','Max depth (m)','Dive time (min)','Water temp (C)','Visibility (1-4)','Current','Oxygen (%)','Start (bar)','End (bar)','Dive center','Buddy','Rating (1-5)','Species','Notes'];
 }
